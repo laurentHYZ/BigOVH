@@ -19,12 +19,17 @@
   a{color:var(--sea);text-decoration:none}
   a:hover{text-decoration:underline}
   img{max-width:100%;display:block}
-  nav{position:sticky;top:0;z-index:20;background:rgba(251,249,244,.92);
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,249,244,.94);
       backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav ul{max-width:1040px;margin:0 auto;padding:.7rem 1.2rem;display:flex;gap:1.4rem;
-         list-style:none;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;overflow-x:auto}
+  nav .bar{max-width:1040px;margin:0 auto;padding:.55rem 1.2rem;display:flex;align-items:center;gap:1rem}
+  nav ul{margin:0;padding:0;display:flex;gap:1.3rem;list-style:none;font-size:.78rem;
+         letter-spacing:.04em;text-transform:uppercase;overflow-x:auto;flex:1}
   nav a{color:var(--soft);white-space:nowrap}
   nav a:hover{color:var(--sea)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+  .lang button{border:0;background:transparent;color:var(--soft);font:inherit;font-size:.72rem;
+    letter-spacing:.1em;padding:.3rem .6rem;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--deep);color:#fff}
   header{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
   header .bg{position:absolute;inset:0;background:url("img/mediatheque.jpg") center 40%/cover no-repeat;transform:scale(1.02)}
   header .veil{position:absolute;inset:0;
@@ -69,7 +74,7 @@
   iframe{width:100%;height:380px;border:1px solid var(--line);border-radius:8px}
   table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:1rem}
   th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
-  th{width:7.5rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+  th{width:9rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
   footer{background:var(--deep);color:#dfe7ec;padding:3.2rem 1.2rem;font-size:.86rem}
   footer a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
   footer .cols{max-width:1040px;margin:0 auto;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -80,36 +85,43 @@
 <body>
 
 <nav>
-  <ul>
-    <li><a href="#histoire">Histoire</a></li>
-    <li><a href="#architecture">Architecture</a></li>
-    <li><a href="#quartier">Le quartier</a></li>
-    <li><a href="#jardin">Le jardin</a></li>
-    <li><a href="#alentours">Autour</a></li>
-    <li><a href="#carte">Carte</a></li>
-    <li><a href="#pratique">Y aller</a></li>
-  </ul>
+  <div class="bar">
+    <ul>
+      <li><a href="#histoire" data-en="History">Histoire</a></li>
+      <li><a href="#architecture" data-en="Architecture">Architecture</a></li>
+      <li><a href="#salles" data-en="Reading rooms">Les salles</a></li>
+      <li><a href="#quartier" data-en="The district">Le quartier</a></li>
+      <li><a href="#jardin" data-en="The garden">Le jardin</a></li>
+      <li><a href="#alentours" data-en="Around">Autour</a></li>
+      <li><a href="#carte" data-en="Map">Carte</a></li>
+      <li><a href="#pratique" data-en="Getting there">Y aller</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </nav>
 
 <header>
   <div class="bg" role="img" aria-label="La médiathèque Chalucet à Toulon"></div>
   <div class="veil"></div>
   <div class="inner">
-    <p class="kicker">Toulon · Var · Provence-Alpes-Côte d'Azur</p>
-    <h1>La médiathèque Chalucet</h1>
-    <p class="sub">Un hôpital du XVII<sup>e</sup> siècle devenu bibliothèque, au centre d'un quartier
+    <p class="kicker" data-en="Toulon · Var · Provence-Alpes-Côte d'Azur">Toulon · Var · Provence-Alpes-Côte d'Azur</p>
+    <h1 data-en="The Chalucet media library">La médiathèque Chalucet</h1>
+    <p class="sub" data-en="A 17th-century hospital turned library, at the heart of a district devoted to knowledge and creativity.">Un hôpital du XVII<sup>e</sup> siècle devenu bibliothèque, au centre d'un quartier
       entièrement consacré au savoir et à la création.</p>
     <ul class="chips">
-      <li>Ouverte en 2020</li>
-      <li>5 000 m²</li>
-      <li>70 000 références</li>
-      <li>Tête de réseau des 6 bibliothèques</li>
+      <li data-en="Opened 2020">Ouverte en 2020</li>
+      <li data-en="5,000 m²">5 000 m²</li>
+      <li data-en="70,000 items">70 000 références</li>
+      <li data-en="Hub of the 6-library network">Tête de réseau des 6 bibliothèques</li>
     </ul>
   </div>
 </header>
 
 <section id="intro">
-  <p class="lead">Peu de bibliothèques ont une histoire aussi longue que leur bâtiment. Chalucet a
+  <p class="lead" data-en="Few libraries have a history as long as their building. Chalucet was first a <strong>hospice</strong>, then a <strong>hospital</strong>, before standing empty for nearly twenty years — three and a half hectares in the middle of Toulon. Since 2020 it has been a 5,000 m² <strong>media library</strong>, open onto a 19th-century botanical garden and onto a district where people study, exhibit and work.">Peu de bibliothèques ont une histoire aussi longue que leur bâtiment. Chalucet a
     d'abord été un <strong>hospice</strong>, puis un <strong>hôpital</strong>, avant de rester vide
     pendant près de vingt ans — trois hectares et demi en plein cœur de Toulon. Depuis 2020, c'est une
     <strong>médiathèque</strong> de 5 000 m², ouverte sur un jardin botanique du XIX<sup>e</sup> siècle
@@ -118,26 +130,26 @@
 
 <section id="histoire" class="two">
   <div>
-    <p class="eyebrow">Histoire</p>
-    <h2>Trois siècles de soins, puis de lectures</h2>
-    <p>À l'origine, l'hospice de la Charité, fondé à la fin du XVII<sup>e</sup> siècle, puis
+    <p class="eyebrow" data-en="History">Histoire</p>
+    <h2 data-en="Three centuries of care, then of reading">Trois siècles de soins, puis de lectures</h2>
+    <p data-en="At the origin was the hospice de la Charité, founded at the end of the 17th century, then the Hôtel-Dieu and its neoclassical chapel. On the statues flanking the chapel entrance, Bishop Chalucet still holds the plans of the 18th-century building.">À l'origine, l'hospice de la Charité, fondé à la fin du XVII<sup>e</sup> siècle, puis
       l'Hôtel-Dieu et sa chapelle néoclassique. Sur les statues qui encadrent l'entrée de la chapelle,
       l'évêque Chalucet tient encore les plans de l'édifice du XVIII<sup>e</sup> siècle.</p>
-    <p>L'hôpital s'agrandit en 1854 pour une ville en pleine croissance. Un siècle plus tard,
+    <p data-en="The hospital was enlarged in 1854 for a fast-growing city. A century later the hospital activity moved elsewhere and the site closed in on itself — until the urban-design competition launched in 2015 by the City and the Metropolis.">L'hôpital s'agrandit en 1854 pour une ville en pleine croissance. Un siècle plus tard,
       l'activité hospitalière part ailleurs et le site se referme sur lui-même — jusqu'au concours
       d'urbanisme lancé en 2015 par la Ville et la Métropole.</p>
     <ul class="timeline">
-      <li><strong>1678</strong> · fondation de l'hospice de la Charité</li>
-      <li><strong>XVIII<sup>e</sup> s.</strong> · construction de l'Hôtel-Dieu et de sa chapelle</li>
-      <li><strong>1854</strong> · agrandissement et modernisation de l'hôpital</li>
-      <li><strong>fin XX<sup>e</sup> s.</strong> · fermeture, 3,5 ha abandonnés pendant vingt ans</li>
-      <li><strong>2015</strong> · concours d'urbanisme</li>
-      <li><strong>2020</strong> · inauguration de la médiathèque et du quartier</li>
+      <li data-en="<strong>1678</strong> · founding of the hospice de la Charité"><strong>1678</strong> · fondation de l'hospice de la Charité</li>
+      <li data-en="<strong>18th c.</strong> · construction of the Hôtel-Dieu and its chapel"><strong>XVIII<sup>e</sup> s.</strong> · construction de l'Hôtel-Dieu et de sa chapelle</li>
+      <li data-en="<strong>1854</strong> · extension and modernisation of the hospital"><strong>1854</strong> · agrandissement et modernisation de l'hôpital</li>
+      <li data-en="<strong>late 20th c.</strong> · closure; 3.5 ha abandoned for twenty years"><strong>fin XX<sup>e</sup> s.</strong> · fermeture, 3,5 ha abandonnés pendant vingt ans</li>
+      <li data-en="<strong>2015</strong> · urban-design competition"><strong>2015</strong> · concours d'urbanisme</li>
+      <li data-en="<strong>2020</strong> · opening of the media library and the district"><strong>2020</strong> · inauguration de la médiathèque et du quartier</li>
     </ul>
   </div>
   <figure>
     <img src="img/dessin-1853.jpg" alt="Dessin des hospices de Toulon en 1853" loading="lazy">
-    <figcaption>Dessin des hospices de Toulon, 1853 — l'emprise du site avant les extensions
+    <figcaption data-en="Drawing of the Toulon hospices, 1853 — the site before modern extensions. Photo: TCY, CC BY-SA 4.0.">Dessin des hospices de Toulon, 1853 — l'emprise du site avant les extensions
       modernes. Photo : TCY, CC BY-SA 4.0.</figcaption>
   </figure>
 </section>
@@ -145,113 +157,157 @@
 <section id="architecture" class="two">
   <figure>
     <img src="img/chapelle.jpg" alt="Chapelle de l'ancien hôpital Chalucet" loading="lazy">
-    <figcaption>L'ancienne chapelle de l'hôpital, devenue lieu d'exposition.
+    <figcaption data-en="The hospital's former chapel, now an exhibition space. Photo: TCY, CC BY-SA 4.0.">L'ancienne chapelle de l'hôpital, devenue lieu d'exposition.
       Photo : TCY, CC BY-SA 4.0.</figcaption>
   </figure>
   <div>
-    <p class="eyebrow">Architecture</p>
-    <h2>Une façade ancienne, une aile blanche</h2>
-    <p>Le projet de <strong>Corinne Vezzoni et Associés</strong> joue sur un contraste assumé :
+    <p class="eyebrow" data-en="Architecture">Architecture</p>
+    <h2 data-en="An old façade, a white wing">Une façade ancienne, une aile blanche</h2>
+    <p data-en="The project by <strong>Corinne Vezzoni et Associés</strong> works on a deliberate contrast: the restored neoclassical façade of the Hôtel-Dieu is extended by a resolutely contemporary white wing — &quot;the colour of Toulon&quot;, according to the architects.">Le projet de <strong>Corinne Vezzoni et Associés</strong> joue sur un contraste assumé :
       la façade néoclassique de l'Hôtel-Dieu, restaurée, se prolonge par une aile résolument
       contemporaine, blanche — « la couleur de Toulon » selon les architectes.</p>
-    <p>À l'intérieur, les escaliers de béton blanc et les murs vitrés ouvrent les étages sur la
+    <p data-en="Inside, white concrete staircases and glazed walls open the floors to light; the main work room keeps its old beamed ceiling. Beside the comics shelves sit a video-game room, a cultural café and reading alcoves — which makes the place something other than a silent hall.">À l'intérieur, les escaliers de béton blanc et les murs vitrés ouvrent les étages sur la
       lumière ; la grande salle de travail a conservé son plafond de poutres anciennes. À côté des
       rayonnages de bandes dessinées, une salle de jeux vidéo, un café culturel et des alcôves de
       lecture font de l'endroit autre chose qu'une salle de silence.</p>
-    <blockquote class="quote">« Le blanc est la couleur de Toulon. »<br>
-      <span class="muted" style="font-size:.85rem;font-style:normal">— Corinne Vezzoni et Associés</span></blockquote>
+    <blockquote class="quote">
+      <span data-en="&quot;White is the colour of Toulon.&quot;">« Le blanc est la couleur de Toulon. »</span><br>
+      <span class="muted" style="font-size:.85rem;font-style:normal">— Corinne Vezzoni et Associés</span>
+    </blockquote>
   </div>
+</section>
+
+<section id="salles">
+  <p class="eyebrow" data-en="Reading rooms">Les salles</p>
+  <h2 data-en="Rooms built for different kinds of attention">Des salles pensées pour chaque façon de lire</h2>
+  <p data-en="The 5,000 m² are not one reading room but several, layered up the building. The idea is constant: each space sets its own level of quiet, and you move between them without leaving the building.">Les 5 000 m² ne forment pas une seule salle de lecture mais plusieurs, étagées dans le
+    bâtiment. Le principe est constant : chaque espace fixe son propre niveau de silence, et l'on passe
+    de l'un à l'autre sans quitter le bâtiment.</p>
+  <div class="tiles">
+    <div class="tile">
+      <h3 data-en="The main work room">La grande salle de travail</h3>
+      <p data-en="The studious heart of the library: long tables under the preserved beamed ceiling, where students from the neighbouring schools settle in for the day.">Le cœur studieux de la médiathèque : de longues tables sous le plafond à poutres
+        conservé, où les étudiants des écoles voisines s'installent pour la journée.</p>
+    </div>
+    <div class="tile">
+      <h3 data-en="Reading alcoves">Les alcôves de lecture</h3>
+      <p data-en="Small bays set into the glazed floors — a chair, a window, a book. Made for solitude inside a public building.">De petites niches aménagées dans les étages vitrés : un fauteuil, une fenêtre, un
+        livre. Faites pour la solitude à l'intérieur d'un lieu public.</p>
+    </div>
+    <div class="tile">
+      <h3 data-en="Children and teens">Jeunesse et petite enfance</h3>
+      <p data-en="A dedicated section with its own furniture and workshops: reading, art, philosophy, digital and science activities run by authors, publishers and librarians.">Un espace dédié, avec son mobilier et ses ateliers : lecture, création artistique,
+        philosophie, numérique et sciences, animés par des auteurs, éditeurs et bibliothécaires.</p>
+    </div>
+    <div class="tile">
+      <h3 data-en="Comics and video games">BD et jeux vidéo</h3>
+      <p data-en="The comics shelves adjoin a room given over to video games — an explicit choice to treat popular culture as reading culture.">Les rayonnages de bandes dessinées jouxtent une salle consacrée aux jeux vidéo : le
+        choix assumé de traiter la culture populaire comme une culture de lecture.</p>
+    </div>
+    <div class="tile">
+      <h3 data-en="Exhibitions and cinema">Expositions et cinéma</h3>
+      <p data-en="The former chapel hosts temporary exhibitions, and the building includes a cinema space for screenings and events.">L'ancienne chapelle accueille les expositions temporaires, et le bâtiment comprend un
+        espace cinéma pour les projections et les rendez-vous du lieu.</p>
+    </div>
+    <div class="tile">
+      <h3 data-en="The cultural café">Le café culturel</h3>
+      <p data-en="On the terrace facing the garden: a place to read, work or just sit between two shelves. The informal room of the building.">En terrasse face au jardin : un endroit pour lire, travailler ou simplement rester
+        entre deux rayonnages. La salle informelle du bâtiment.</p>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.88rem;margin-top:1.4rem" data-en="Exact opening hours, room names and booking rules change with the season — check with the Toulon media-library network before a visit.">Horaires précis, noms des salles et conditions de réservation varient selon la saison —
+    à vérifier auprès du réseau des médiathèques de Toulon avant une visite.</p>
 </section>
 
 <div class="band">
   <section id="quartier">
-    <p class="eyebrow">Le quartier</p>
-    <h2>Un écoquartier de la créativité et de la connaissance</h2>
-    <p>Labellisé <strong>ÉcoQuartier</strong> et <strong>ÉcoCité</strong> — toitures végétalisées,
+    <p class="eyebrow" data-en="The district">Le quartier</p>
+    <h2 data-en="An eco-district of creativity and knowledge">Un écoquartier de la créativité et de la connaissance</h2>
+    <p data-en="Labelled <strong>ÉcoQuartier</strong> and <strong>ÉcoCité</strong> — green roofs, frugal water management, soft mobility — Chalucet is designed as an urban campus where students, researchers, entrepreneurs and residents cross paths.">Labellisé <strong>ÉcoQuartier</strong> et <strong>ÉcoCité</strong> — toitures végétalisées,
       gestion économe de l'eau, mobilités douces —, Chalucet est pensé comme un campus urbain où se
       croisent étudiants, chercheurs, entrepreneurs et habitants.</p>
     <div class="tiles">
-      <div class="tile"><h3>ÉSAD TPM</h3><p>L'École supérieure d'art et de design, dont le bâtiment
+      <div class="tile"><h3>ÉSAD TPM</h3><p data-en="The higher school of art and design, whose building marks the district's station-side entrance.">L'École supérieure d'art et de design, dont le bâtiment
         signale l'entrée du quartier côté gare.</p></div>
-      <div class="tile"><h3>KEDGE Business School</h3><p>Le campus toulonnais de l'école de commerce,
+      <div class="tile"><h3>KEDGE Business School</h3><p data-en="The Toulon campus of the business school, at the heart of the site.">Le campus toulonnais de l'école de commerce,
         installé au cœur du site.</p></div>
-      <div class="tile"><h3>Camondo Méditerranée</h3><p>L'école internationale d'architecture,
+      <div class="tile"><h3>Camondo Méditerranée</h3><p data-en="The international school of architecture, third pillar of higher education here.">L'école internationale d'architecture,
         troisième pilier de l'enseignement supérieur.</p></div>
-      <div class="tile"><h3>La pépinière</h3><p>Un incubateur d'entreprises tournées vers les
+      <div class="tile"><h3 data-en="The incubator">La pépinière</h3><p data-en="An incubator for companies working in digital technologies.">Un incubateur d'entreprises tournées vers les
         technologies numériques.</p></div>
-      <div class="tile"><h3>Maison de la Créativité</h3><p>Ateliers et espaces partagés pour les
+      <div class="tile"><h3 data-en="Maison de la Créativité">Maison de la Créativité</h3><p data-en="Workshops and shared spaces for amateur and professional practice.">Ateliers et espaces partagés pour les
         pratiques amateurs et professionnelles.</p></div>
-      <div class="tile"><h3>Voile Blanche</h3><p>Les logements qui mêlent habitants et équipements
+      <div class="tile"><h3>Voile Blanche</h3><p data-en="The housing that mixes residents and facilities along the Chalucet promenade.">Les logements qui mêlent habitants et équipements
         le long de la promenade Chalucet.</p></div>
     </div>
   </section>
 </div>
 
 <section id="jardin">
-  <p class="eyebrow">Le jardin</p>
-  <h2>Le Jardin Alexandre I<sup>er</sup></h2>
-  <p>Ancien jardin royal botanique, il accompagne le parvis de la médiathèque : essences
+  <p class="eyebrow" data-en="The garden">Le jardin</p>
+  <h2 data-en="The Jardin Alexandre Ier">Le Jardin Alexandre I<sup>er</sup></h2>
+  <p data-en="A former royal botanical garden bordering the library forecourt: Mediterranean species, aquatic and medicinal plants, basins and water staircases, an Art Deco bandstand. Banana trees, palms, orange trees and water lilies make a haven of calm inside the Haussmann-era city.">Ancien jardin royal botanique, il accompagne le parvis de la médiathèque : essences
     méditerranéennes, plantes aquatiques et médicinales, bassins et escaliers d'eau, kiosque à
     musique art déco. Bananiers, palmiers, orangers et nénuphars y composent un havre de paix au
     milieu de la ville haussmannienne.</p>
   <div class="gallery">
     <figure>
       <img src="img/jardin.jpg" alt="Allées du Jardin Alexandre Ier à Toulon" loading="lazy">
-      <figcaption>Les allées du jardin, entre le parvis de la médiathèque et les quartiers
+      <figcaption data-en="The garden paths, between the library forecourt and the neighbouring streets. Photo: Chabe01, CC BY-SA 4.0.">Les allées du jardin, entre le parvis de la médiathèque et les quartiers
         voisins. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
     </figure>
     <figure>
       <img src="img/kiosque.jpg" alt="Kiosque à musique art déco du Jardin Alexandre Ier" loading="lazy">
-      <figcaption>Le kiosque à musique art déco. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
+      <figcaption data-en="The Art Deco bandstand. Photo: Chabe01, CC BY-SA 4.0.">Le kiosque à musique art déco. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
     </figure>
     <figure>
       <img src="img/hopital.jpg" alt="Bâtiment de l'ancien hôpital Chalucet" loading="lazy">
-      <figcaption>Les bâtiments de l'ancien hôpital, réhabilités. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
+      <figcaption data-en="The old hospital buildings, rehabilitated. Photo: Chabe01, CC BY-SA 4.0.">Les bâtiments de l'ancien hôpital, réhabilités. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="alentours">
-  <p class="eyebrow">Autour</p>
-  <h2>Toulon, à pied depuis Chalucet</h2>
-  <p class="muted">Le quartier occupe la charnière entre la ville haussmannienne, la gare et la rade.</p>
+  <p class="eyebrow" data-en="Around">Autour</p>
+  <h2 data-en="Toulon, on foot from Chalucet">Toulon, à pied depuis Chalucet</h2>
+  <p class="muted" data-en="The district sits where the Haussmann city, the station and the harbour meet.">Le quartier occupe la charnière entre la ville haussmannienne, la gare et la rade.</p>
   <div class="tiles">
-    <div class="tile"><h3>La gare SNCF</h3><p>À environ deux minutes à pied, avec la gare routière :
+    <div class="tile"><h3 data-en="The railway station">La gare SNCF</h3><p data-en="About a two-minute walk, with the bus station: Chalucet is the first thing you see arriving in Toulon.">À environ deux minutes à pied, avec la gare routière :
       Chalucet est la première chose que l'on voit en arrivant.</p></div>
-    <div class="tile"><h3>Place de la Liberté</h3><p>La grande place bordée de platanes, à quelques
+    <div class="tile"><h3 data-en="Place de la Liberté">Place de la Liberté</h3><p data-en="The large plane-tree square, a few minutes away along boulevard Maréchal Leclerc.">La grande place bordée de platanes, à quelques
       minutes par le boulevard Maréchal Leclerc.</p></div>
-    <div class="tile"><h3>Cours Lafayette</h3><p>Son marché provençal quotidien, l'un des plus
+    <div class="tile"><h3 data-en="Cours Lafayette">Cours Lafayette</h3><p data-en="Its daily Provençal market, one of the best known in the region.">Son marché provençal quotidien, l'un des plus
       réputés de la région.</p></div>
-    <div class="tile"><h3>Le port et la rade</h3><p>L'une des plus belles rades d'Europe : vieille
+    <div class="tile"><h3 data-en="The harbour and the roadstead">Le port et la rade</h3><p data-en="One of Europe's finest roadsteads: the old basin, shipyards and French Navy vessels.">L'une des plus belles rades d'Europe : vieille
       darse, chantiers, navires de la Marine nationale.</p></div>
-    <div class="tile"><h3>Le Mont Faron</h3><p>Le massif qui ferme la ville au nord, accessible par
+    <div class="tile"><h3 data-en="Mont Faron">Le Mont Faron</h3><p data-en="The massif closing the city to the north, reached by cable car, with views over the roadstead.">Le massif qui ferme la ville au nord, accessible par
       téléphérique, avec la vue sur la rade.</p></div>
-    <div class="tile"><h3>Le Mourillon</h3><p>Les plages urbaines et le quartier balnéaire, à l'est
+    <div class="tile"><h3 data-en="Le Mourillon">Le Mourillon</h3><p data-en="The urban beaches and seaside quarter, east of the roadstead.">Les plages urbaines et le quartier balnéaire, à l'est
       de la rade.</p></div>
-    <div class="tile"><h3>Musée des Beaux-Arts</h3><p>À l'entrée sud du jardin, voisin du palais de
+    <div class="tile"><h3 data-en="Museum of Fine Arts">Musée des Beaux-Arts</h3><p data-en="At the garden's southern entrance, next to the courthouse.">À l'entrée sud du jardin, voisin du palais de
       justice.</p></div>
-    <div class="tile"><h3>Opéra et vieille ville</h3><p>Le centre historique et son opéra du
+    <div class="tile"><h3 data-en="Opera and old town">Opéra et vieille ville</h3><p data-en="The historic centre and its 19th-century opera house, about fifteen minutes on foot.">Le centre historique et son opéra du
       XIX<sup>e</sup> siècle, à une quinzaine de minutes à pied.</p></div>
   </div>
 </section>
 
 <section id="carte">
-  <p class="eyebrow">Carte</p>
-  <h2>Où c'est</h2>
+  <p class="eyebrow" data-en="Map">Carte</p>
+  <h2 data-en="Where it is">Où c'est</h2>
   <iframe title="Carte de la médiathèque Chalucet à Toulon" loading="lazy"
     src="https://www.openstreetmap.org/export/embed.html?bbox=5.9177%2C43.1236%2C5.9357%2C43.1323&amp;layer=mapnik&amp;marker=43.1279278%2C5.9266367"></iframe>
-  <p class="muted" style="font-size:.85rem;margin-top:.6rem">Médiathèque Chalucet, 5 rue Chalucet,
+  <p class="muted" style="font-size:.85rem;margin-top:.6rem" data-en="Chalucet media library, 5 rue Chalucet, 83000 Toulon — OpenStreetMap (ODbL).">Médiathèque Chalucet, 5 rue Chalucet,
     83000 Toulon — carte OpenStreetMap (ODbL).</p>
 </section>
 
 <section id="pratique">
-  <p class="eyebrow">Pratique</p>
-  <h2>Y aller</h2>
+  <p class="eyebrow" data-en="Practical">Pratique</p>
+  <h2 data-en="Getting there">Y aller</h2>
   <table>
-    <tr><th>Entrées</th><td>Sud : boulevard Maréchal Leclerc · Est : rue Chalucet · Ouest : avenue Lazare Carnot</td></tr>
-    <tr><th>Train</th><td>Gare de Toulon, à environ 2 minutes à pied</td></tr>
-    <tr><th>Bus</th><td>Réseau Mistral — arrêt <em>Péri Observatoire</em> devant le jardin, ou <em>Liberté</em> sur le boulevard</td></tr>
-    <tr><th>Horaires</th><td>À vérifier auprès de la Ville de Toulon et du réseau des médiathèques :
+    <tr><th data-en="Entrances">Entrées</th><td data-en="South: boulevard Maréchal Leclerc · East: rue Chalucet · West: avenue Lazare Carnot">Sud : boulevard Maréchal Leclerc · Est : rue Chalucet · Ouest : avenue Lazare Carnot</td></tr>
+    <tr><th data-en="Train">Train</th><td data-en="Toulon station, about a 2-minute walk">Gare de Toulon, à environ 2 minutes à pied</td></tr>
+    <tr><th data-en="Bus">Bus</th><td data-en="Réseau Mistral — stop <em>Péri Observatoire</em> in front of the garden, or <em>Liberté</em> on the boulevard">Réseau Mistral — arrêt <em>Péri Observatoire</em> devant le jardin, ou <em>Liberté</em> sur le boulevard</td></tr>
+    <tr><th data-en="Hours">Horaires</th><td data-en="Check with the City of Toulon and the media-library network: hours change in term time and in summer.">À vérifier auprès de la Ville de Toulon et du réseau des médiathèques :
       les horaires varient en période scolaire et en été.</td></tr>
   </table>
 </section>
@@ -259,29 +315,62 @@
 <footer>
   <div class="cols">
     <div>
-      <h4>Sources</h4>
+      <h4 data-en="Sources">Sources</h4>
       <ul>
         <li><a href="https://metropoletpm.fr/grands-projets/chalucet-un-ecoquartier-exemplaire-au-coeur-de-toulon">Métropole Toulon Provence Méditerranée</a></li>
-        <li><a href="https://quartier-chalucet.fr/le-projet-urbain">quartier-chalucet.fr — le projet urbain</a></li>
+        <li><a href="https://quartier-chalucet.fr/le-projet-urbain">quartier-chalucet.fr</a></li>
         <li><a href="https://www.vezzoni-associes.com/architecture/chalucet-mediatheque/">Corinne Vezzoni et Associés</a></li>
-        <li><a href="https://culture.gouv.fr/regions/drac-provence-alpes-cote-d-azur/politique-et-actions-culturelles/livre-et-lecture/bibliotheques-en-paca/var/toulon-mediatheque-municipale">Ministère de la Culture</a></li>
+        <li><a href="https://culture.gouv.fr/regions/drac-provence-alpes-cote-d-azur/politique-et-actions-culturelles/livre-et-lecture/bibliotheques-en-paca/var/toulon-mediatheque-municipale" data-en="Ministry of Culture">Ministère de la Culture</a></li>
       </ul>
     </div>
     <div>
-      <h4>Crédits photographiques</h4>
+      <h4 data-en="Photo credits">Crédits photographiques</h4>
       <ul>
-        <li>Médiathèque, chapelle, dessin de 1853 : TCY, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</li>
-        <li>Jardin, kiosque, ancien hôpital : Chabe01, CC BY-SA 4.0, via Wikimedia Commons</li>
-        <li>Carte : © contributeurs OpenStreetMap, ODbL</li>
+        <li data-en="Library, chapel, 1853 drawing: TCY, CC BY-SA 4.0, via Wikimedia Commons">Médiathèque, chapelle, dessin de 1853 : TCY, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</li>
+        <li data-en="Garden, bandstand, old hospital: Chabe01, CC BY-SA 4.0, via Wikimedia Commons">Jardin, kiosque, ancien hôpital : Chabe01, CC BY-SA 4.0, via Wikimedia Commons</li>
+        <li data-en="Map: © OpenStreetMap contributors, ODbL">Carte : © contributeurs OpenStreetMap, ODbL</li>
       </ul>
     </div>
     <div>
-      <h4>Cette page</h4>
-      <p>Rédigée à partir de sources publiques · décembre 2026<br>
-        <a href="v1.html">Version précédente</a></p>
+      <h4 data-en="This page">Cette page</h4>
+      <p data-en="Written from public sources · December 2026">Rédigée à partir de sources publiques · décembre 2026</p>
+      <p><a href="v1.html" data-en="Previous version">Version précédente</a></p>
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  var fr = new Map();
+  els.forEach(function (el) { fr.set(el, el.innerHTML); });
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var title = { fr: 'La médiathèque Chalucet — Toulon', en: 'The Chalucet media library — Toulon' };
+
+  function apply(lang) {
+    els.forEach(function (el) {
+      el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : fr.get(el);
+    });
+    document.documentElement.lang = lang;
+    document.title = title[lang] || document.title;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem('chalucet-lang', lang); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.lang); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('chalucet-lang'); } catch (e) {}
+  if (!saved) {
+    saved = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  }
+  if (saved === 'en') apply('en');
+})();
+</script>
 
 </body>
 </html>

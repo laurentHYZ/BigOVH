@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La médiathèque Chalucet — Toulon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La médiathèque Chalucet à Toulon : un hôpital du XVIIᵉ siècle devenu bibliothèque, au cœur d'un écoquartier de la créativité et de la connaissance.">
+<style>
+  :root{
+    --ink:#1a2029; --soft:#5a6673; --paper:#fbf9f4; --cream:#f4efe4;
+    --sea:#0a5b84; --deep:#07405e; --ochre:#b9722a; --line:#e2dbcd;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:18px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+  a{color:var(--sea);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block}
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,249,244,.92);
+      backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav ul{max-width:1040px;margin:0 auto;padding:.7rem 1.2rem;display:flex;gap:1.4rem;
+         list-style:none;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;overflow-x:auto}
+  nav a{color:var(--soft);white-space:nowrap}
+  nav a:hover{color:var(--sea)}
+  header{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  header .bg{position:absolute;inset:0;background:url("img/mediatheque.jpg") center 40%/cover no-repeat;transform:scale(1.02)}
+  header .veil{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(6,32,48,.3) 0%,rgba(6,32,48,.22) 35%,rgba(6,32,48,.85) 100%)}
+  header .inner{position:relative;max-width:1040px;margin:0 auto;padding:0 1.2rem 4rem;width:100%}
+  .kicker{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;opacity:.9;margin:0 0 1rem}
+  header h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  header p.sub{font-size:clamp(1rem,2.2vw,1.3rem);max-width:46ch;margin:1rem 0 1.8rem;opacity:.95}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
+  .chips li{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);
+            padding:.32rem .75rem;border-radius:999px;font-size:.8rem}
+  section{max-width:1040px;margin:0 auto;padding:4.5rem 1.2rem}
+  .lead{max-width:760px;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.6;color:#2b333d}
+  .lead strong{color:var(--deep)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--ochre);font-weight:700;margin:0 0 .6rem}
+  h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:1rem;letter-spacing:-.01em}
+  h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+  p{margin:0 0 1.05rem}
+  .muted{color:var(--soft)}
+  .two{display:grid;gap:2.2rem;grid-template-columns:1.05fr .95fr;align-items:center}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  figure{margin:0}
+  figure img{border-radius:6px;box-shadow:0 18px 40px -22px rgba(20,35,50,.5)}
+  figcaption{font-size:.8rem;color:var(--soft);margin-top:.6rem;line-height:1.5}
+  .timeline{list-style:none;padding:0;margin:1.6rem 0 0}
+  .timeline li{position:relative;padding:0 0 1.1rem 1.7rem;border-left:1px solid var(--line)}
+  .timeline li:last-child{border-left-color:transparent}
+  .timeline li:before{content:"";position:absolute;left:-5px;top:.5rem;width:9px;height:9px;border-radius:50%;background:var(--ochre)}
+  .timeline strong{color:var(--deep);font-variant-numeric:tabular-nums}
+  .band{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band section{padding:4rem 1.2rem}
+  .tiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:1.6rem}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.05rem 1.15rem}
+  .tile h3{margin:0 0 .3rem;font-size:1rem}
+  .tile p{margin:0;font-size:.9rem;color:var(--soft)}
+  .quote{margin:2.2rem 0;padding:1.3rem 1.6rem;border-left:3px solid var(--ochre);
+         font-family:"Iowan Old Style",Georgia,serif;font-size:1.12rem;font-style:italic;color:#33404d;
+         background:#fff;border-radius:0 8px 8px 0}
+  .gallery{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr);margin-top:1.6rem}
+  @media (max-width:700px){.gallery{grid-template-columns:1fr}}
+  .gallery figure:first-child{grid-column:1/-1}
+  iframe{width:100%;height:380px;border:1px solid var(--line);border-radius:8px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:1rem}
+  th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{width:7.5rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+  footer{background:var(--deep);color:#dfe7ec;padding:3.2rem 1.2rem;font-size:.86rem}
+  footer a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+  footer .cols{max-width:1040px;margin:0 auto;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  footer h4{margin:0 0 .6rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9db6c6}
+  footer ul{margin:0;padding-left:1.1rem;line-height:1.8}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#histoire">Histoire</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#quartier">Le quartier</a></li>
+    <li><a href="#jardin">Le jardin</a></li>
+    <li><a href="#alentours">Autour</a></li>
+    <li><a href="#carte">Carte</a></li>
+    <li><a href="#pratique">Y aller</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="bg" role="img" aria-label="La médiathèque Chalucet à Toulon"></div>
+  <div class="veil"></div>
+  <div class="inner">
+    <p class="kicker">Toulon · Var · Provence-Alpes-Côte d'Azur</p>
+    <h1>La médiathèque Chalucet</h1>
+    <p class="sub">Un hôpital du XVII<sup>e</sup> siècle devenu bibliothèque, au centre d'un quartier
+      entièrement consacré au savoir et à la création.</p>
+    <ul class="chips">
+      <li>Ouverte en 2020</li>
+      <li>5 000 m²</li>
+      <li>70 000 références</li>
+      <li>Tête de réseau des 6 bibliothèques</li>
+    </ul>
+  </div>
+</header>
+
+<section id="intro">
+  <p class="lead">Peu de bibliothèques ont une histoire aussi longue que leur bâtiment. Chalucet a
+    d'abord été un <strong>hospice</strong>, puis un <strong>hôpital</strong>, avant de rester vide
+    pendant près de vingt ans — trois hectares et demi en plein cœur de Toulon. Depuis 2020, c'est une
+    <strong>médiathèque</strong> de 5 000 m², ouverte sur un jardin botanique du XIX<sup>e</sup> siècle
+    et sur un quartier où l'on étudie, expose et travaille.</p>
+</section>
+
+<section id="histoire" class="two">
+  <div>
+    <p class="eyebrow">Histoire</p>
+    <h2>Trois siècles de soins, puis de lectures</h2>
+    <p>À l'origine, l'hospice de la Charité, fondé à la fin du XVII<sup>e</sup> siècle, puis
+      l'Hôtel-Dieu et sa chapelle néoclassique. Sur les statues qui encadrent l'entrée de la chapelle,
+      l'évêque Chalucet tient encore les plans de l'édifice du XVIII<sup>e</sup> siècle.</p>
+    <p>L'hôpital s'agrandit en 1854 pour une ville en pleine croissance. Un siècle plus tard,
+      l'activité hospitalière part ailleurs et le site se referme sur lui-même — jusqu'au concours
+      d'urbanisme lancé en 2015 par la Ville et la Métropole.</p>
+    <ul class="timeline">
+      <li><strong>1678</strong> · fondation de l'hospice de la Charité</li>
+      <li><strong>XVIII<sup>e</sup> s.</strong> · construction de l'Hôtel-Dieu et de sa chapelle</li>
+      <li><strong>1854</strong> · agrandissement et modernisation de l'hôpital</li>
+      <li><strong>fin XX<sup>e</sup> s.</strong> · fermeture, 3,5 ha abandonnés pendant vingt ans</li>
+      <li><strong>2015</strong> · concours d'urbanisme</li>
+      <li><strong>2020</strong> · inauguration de la médiathèque et du quartier</li>
+    </ul>
+  </div>
+  <figure>
+    <img src="img/dessin-1853.jpg" alt="Dessin des hospices de Toulon en 1853" loading="lazy">
+    <figcaption>Dessin des hospices de Toulon, 1853 — l'emprise du site avant les extensions
+      modernes. Photo : TCY, CC BY-SA 4.0.</figcaption>
+  </figure>
+</section>
+
+<section id="architecture" class="two">
+  <figure>
+    <img src="img/chapelle.jpg" alt="Chapelle de l'ancien hôpital Chalucet" loading="lazy">
+    <figcaption>L'ancienne chapelle de l'hôpital, devenue lieu d'exposition.
+      Photo : TCY, CC BY-SA 4.0.</figcaption>
+  </figure>
+  <div>
+    <p class="eyebrow">Architecture</p>
+    <h2>Une façade ancienne, une aile blanche</h2>
+    <p>Le projet de <strong>Corinne Vezzoni et Associés</strong> joue sur un contraste assumé :
+      la façade néoclassique de l'Hôtel-Dieu, restaurée, se prolonge par une aile résolument
+      contemporaine, blanche — « la couleur de Toulon » selon les architectes.</p>
+    <p>À l'intérieur, les escaliers de béton blanc et les murs vitrés ouvrent les étages sur la
+      lumière ; la grande salle de travail a conservé son plafond de poutres anciennes. À côté des
+      rayonnages de bandes dessinées, une salle de jeux vidéo, un café culturel et des alcôves de
+      lecture font de l'endroit autre chose qu'une salle de silence.</p>
+    <blockquote class="quote">« Le blanc est la couleur de Toulon. »<br>
+      <span class="muted" style="font-size:.85rem;font-style:normal">— Corinne Vezzoni et Associés</span></blockquote>
+  </div>
+</section>
+
+<div class="band">
+  <section id="quartier">
+    <p class="eyebrow">Le quartier</p>
+    <h2>Un écoquartier de la créativité et de la connaissance</h2>
+    <p>Labellisé <strong>ÉcoQuartier</strong> et <strong>ÉcoCité</strong> — toitures végétalisées,
+      gestion économe de l'eau, mobilités douces —, Chalucet est pensé comme un campus urbain où se
+      croisent étudiants, chercheurs, entrepreneurs et habitants.</p>
+    <div class="tiles">
+      <div class="tile"><h3>ÉSAD TPM</h3><p>L'École supérieure d'art et de design, dont le bâtiment
+        signale l'entrée du quartier côté gare.</p></div>
+      <div class="tile"><h3>KEDGE Business School</h3><p>Le campus toulonnais de l'école de commerce,
+        installé au cœur du site.</p></div>
+      <div class="tile"><h3>Camondo Méditerranée</h3><p>L'école internationale d'architecture,
+        troisième pilier de l'enseignement supérieur.</p></div>
+      <div class="tile"><h3>La pépinière</h3><p>Un incubateur d'entreprises tournées vers les
+        technologies numériques.</p></div>
+      <div class="tile"><h3>Maison de la Créativité</h3><p>Ateliers et espaces partagés pour les
+        pratiques amateurs et professionnelles.</p></div>
+      <div class="tile"><h3>Voile Blanche</h3><p>Les logements qui mêlent habitants et équipements
+        le long de la promenade Chalucet.</p></div>
+    </div>
+  </section>
+</div>
+
+<section id="jardin">
+  <p class="eyebrow">Le jardin</p>
+  <h2>Le Jardin Alexandre I<sup>er</sup></h2>
+  <p>Ancien jardin royal botanique, il accompagne le parvis de la médiathèque : essences
+    méditerranéennes, plantes aquatiques et médicinales, bassins et escaliers d'eau, kiosque à
+    musique art déco. Bananiers, palmiers, orangers et nénuphars y composent un havre de paix au
+    milieu de la ville haussmannienne.</p>
+  <div class="gallery">
+    <figure>
+      <img src="img/jardin.jpg" alt="Allées du Jardin Alexandre Ier à Toulon" loading="lazy">
+      <figcaption>Les allées du jardin, entre le parvis de la médiathèque et les quartiers
+        voisins. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/kiosque.jpg" alt="Kiosque à musique art déco du Jardin Alexandre Ier" loading="lazy">
+      <figcaption>Le kiosque à musique art déco. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/hopital.jpg" alt="Bâtiment de l'ancien hôpital Chalucet" loading="lazy">
+      <figcaption>Les bâtiments de l'ancien hôpital, réhabilités. Photo : Chabe01, CC BY-SA 4.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="alentours">
+  <p class="eyebrow">Autour</p>
+  <h2>Toulon, à pied depuis Chalucet</h2>
+  <p class="muted">Le quartier occupe la charnière entre la ville haussmannienne, la gare et la rade.</p>
+  <div class="tiles">
+    <div class="tile"><h3>La gare SNCF</h3><p>À environ deux minutes à pied, avec la gare routière :
+      Chalucet est la première chose que l'on voit en arrivant.</p></div>
+    <div class="tile"><h3>Place de la Liberté</h3><p>La grande place bordée de platanes, à quelques
+      minutes par le boulevard Maréchal Leclerc.</p></div>
+    <div class="tile"><h3>Cours Lafayette</h3><p>Son marché provençal quotidien, l'un des plus
+      réputés de la région.</p></div>
+    <div class="tile"><h3>Le port et la rade</h3><p>L'une des plus belles rades d'Europe : vieille
+      darse, chantiers, navires de la Marine nationale.</p></div>
+    <div class="tile"><h3>Le Mont Faron</h3><p>Le massif qui ferme la ville au nord, accessible par
+      téléphérique, avec la vue sur la rade.</p></div>
+    <div class="tile"><h3>Le Mourillon</h3><p>Les plages urbaines et le quartier balnéaire, à l'est
+      de la rade.</p></div>
+    <div class="tile"><h3>Musée des Beaux-Arts</h3><p>À l'entrée sud du jardin, voisin du palais de
+      justice.</p></div>
+    <div class="tile"><h3>Opéra et vieille ville</h3><p>Le centre historique et son opéra du
+      XIX<sup>e</sup> siècle, à une quinzaine de minutes à pied.</p></div>
+  </div>
+</section>
+
+<section id="carte">
+  <p class="eyebrow">Carte</p>
+  <h2>Où c'est</h2>
+  <iframe title="Carte de la médiathèque Chalucet à Toulon" loading="lazy"
+    src="https://www.openstreetmap.org/export/embed.html?bbox=5.9177%2C43.1236%2C5.9357%2C43.1323&amp;layer=mapnik&amp;marker=43.1279278%2C5.9266367"></iframe>
+  <p class="muted" style="font-size:.85rem;margin-top:.6rem">Médiathèque Chalucet, 5 rue Chalucet,
+    83000 Toulon — carte OpenStreetMap (ODbL).</p>
+</section>
+
+<section id="pratique">
+  <p class="eyebrow">Pratique</p>
+  <h2>Y aller</h2>
+  <table>
+    <tr><th>Entrées</th><td>Sud : boulevard Maréchal Leclerc · Est : rue Chalucet · Ouest : avenue Lazare Carnot</td></tr>
+    <tr><th>Train</th><td>Gare de Toulon, à environ 2 minutes à pied</td></tr>
+    <tr><th>Bus</th><td>Réseau Mistral — arrêt <em>Péri Observatoire</em> devant le jardin, ou <em>Liberté</em> sur le boulevard</td></tr>
+    <tr><th>Horaires</th><td>À vérifier auprès de la Ville de Toulon et du réseau des médiathèques :
+      les horaires varient en période scolaire et en été.</td></tr>
+  </table>
+</section>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h4>Sources</h4>
+      <ul>
+        <li><a href="https://metropoletpm.fr/grands-projets/chalucet-un-ecoquartier-exemplaire-au-coeur-de-toulon">Métropole Toulon Provence Méditerranée</a></li>
+        <li><a href="https://quartier-chalucet.fr/le-projet-urbain">quartier-chalucet.fr — le projet urbain</a></li>
+        <li><a href="https://www.vezzoni-associes.com/architecture/chalucet-mediatheque/">Corinne Vezzoni et Associés</a></li>
+        <li><a href="https://culture.gouv.fr/regions/drac-provence-alpes-cote-d-azur/politique-et-actions-culturelles/livre-et-lecture/bibliotheques-en-paca/var/toulon-mediatheque-municipale">Ministère de la Culture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Crédits photographiques</h4>
+      <ul>
+        <li>Médiathèque, chapelle, dessin de 1853 : TCY, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</li>
+        <li>Jardin, kiosque, ancien hôpital : Chabe01, CC BY-SA 4.0, via Wikimedia Commons</li>
+        <li>Carte : © contributeurs OpenStreetMap, ODbL</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Cette page</h4>
+      <p>Rédigée à partir de sources publiques · décembre 2026<br>
+        <a href="v1.html">Version précédente</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
